@@ -1,0 +1,98 @@
+/* ==============================================================================
+   🎨 STREAMLIT-INSPIRED MODERN THEME FOR TAIPY
+   ============================================================================== */
+
+/* 1. Đổi font chữ hệ thống và làm mượt nền */
+body, .taipy-app, .MuiBox-root {
+    background-color: #f8fafc !important; /* Nền xám tinh tế của các app hiện đại */
+    font-family: "Source Sans Pro", -apple-system, BlinkMacSystemFont, sans-serif !important;
+    color: #31333F !important;
+}
+
+/* 2. Loại bỏ các đường viền vuông thô kệch mặc định của Taipy Grid */
+.MuiGrid-root, .taipy-layout {
+    gap: 1.5rem !important;
+}
+
+/* 3. BIẾN CÁC KHỐI PART THÀNH CARD "MƯỢT" NHƯ STREAMLIT */
+.card-panel {
+    background: #ffffff !important;
+    border-radius: 0.75rem !important; /* Bo góc lớn 12px */
+    padding: 2rem !important;
+    border: 1px solid rgba(49, 51, 63, 0.1) !important;
+    box-shadow: rgba(0, 0, 0, 0.05) 0px 1px 3px 0px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px !important;
+}
+
+/* 4. CHUẨN HÓA THANH SIDEBAR MENU (Màu tối huyền bí, cực kỳ chuyên nghiệp) */
+.sidebar-panel {
+    background-color: #111827 !important; /* Màu đen xám của Tailwind */
+    color: #ffffff !important;
+    padding: 2rem 1.5rem !important;
+    border-radius: 1rem !important;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04) !important;
+}
+.sidebar-panel h2 {
+    color: #ff4b4b !important; /* Điểm nhấn đỏ công nghệ giống Streamlit hoặc dùng màu thương hiệu của bạn */
+    font-size: 1.5rem !important;
+    font-weight: 700 !important;
+    margin-bottom: 1.5rem !important;
+}
+
+/* Làm đẹp các nút trong Menu */
+.sidebar-panel .MuiButtonBase-root {
+    border-radius: 0.5rem !important;
+    margin-bottom: 0.5rem !important;
+    color: #cbd5e1 !important;
+    transition: all 0.2s !important;
+}
+.sidebar-panel .MuiButtonBase-root:hover {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    color: #ffffff !important;
+}
+
+/* 5. Ô NHẬP LIỆU (INPUT BOX) CHUẨN HIỆN ĐẠI */
+.taipy-input input {
+    border-radius: 0.5rem !important;
+    border: 1px solid rgba(49, 51, 63, 0.2) !important;
+    padding: 0.75rem 1rem !important;
+    background-color: #ffffff !important;
+    color: #31333F !important;
+    font-size: 14px !important;
+    transition: all 0.2s ease !important;
+}
+.taipy-input input:focus {
+    border-color: #ff4b4b !important; /* Đổi màu viền khi click vào */
+    box-shadow: 0 0 0 3px rgba(255, 75, 75, 0.2) !important;
+    outline: none !important;
+}
+
+/* 6. NÚT BẤM (BUTTON) CHUYÊN NGHIỆP */
+.btn-action button {
+    background-color: #ff4b4b !important; /* Màu đỏ thương hiệu Streamlit rất nổi bật */
+    color: white !important;
+    border: none !important;
+    border-radius: 0.5rem !important;
+    padding: 0.75rem 1.5rem !important;
+    font-weight: 600 !important;
+    font-size: 14px !important;
+    box-shadow: 0 4px 6px -1px rgba(255, 75, 75, 0.2) !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+    width: 100% !important;
+}
+.btn-action button:hover {
+    background-color: #e03e3e !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 10px 15px -3px rgba(255, 75, 75, 0.3) !important;
+}
+
+/* 7. HỘP CONSOLE TRẠNG THÁI (STATUS SYSTEM) */
+.status-box {
+    background-color: #f0f2f6 !important;
+    color: #31333F !important;
+    padding: 1rem 1.25rem !important;
+    border-radius: 0.5rem !important;
+    border-left: 4px solid #ff4b4b !important;
+    font-family: "Inconsolata", "Consolas", monospace !important;
+    font-size: 14px !important;
+}
