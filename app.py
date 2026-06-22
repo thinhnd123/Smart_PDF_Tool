@@ -17,6 +17,15 @@ from frontend.pages.smart_split_excel_page import smart_split_excel_layout, nami
 # Tìm nhóm import frontend của bạn và dán thêm dòng này xuống dưới:
 from frontend.pages.smart_split_scan_page import smart_split_scan_layout, naming_options_scan
 
+from frontend.pages.scan_rename_folder_page import (
+    scan_rename_folder_layout,
+    naming_options_folder
+)
+
+scan_folder = ""
+scan_folder_status = ""
+scan_folder_output = ""
+
 # ==============================================================================
 # --- KHỞI TẠO TẤT CẢ CÁC BIẾN TRẠNG THÁI (GLOBAL STATE) ---
 # ==============================================================================
@@ -148,6 +157,27 @@ def on_smart_split_scan_click(state):
         state.show_download_zip_scan = True
     else:
         state.split_status_scan = "❌ Lỗi hệ thống: File xuất ra bị rỗng hoặc không thể khởi tạo!"
+        
+def on_scan_rename_folder_click(state):
+
+    if not state.scan_folder:
+        state.scan_folder_status = "⚠️ Chưa nhập thư mục PDF"
+        return
+
+    if not state.excel_file:
+        state.scan_folder_status = "⚠️ Chưa chọn Excel"
+        return
+
+    from backend.scan_rename_folder import rename_scan_folder
+
+    output_path, msg = rename_scan_folder(
+        folder_path=state.scan_folder,
+        excel_path=state.excel_file,
+        naming_type=state.selected_naming
+    )
+
+    state.scan_folder_status = msg
+    state.scan_folder_output = output_path        
 
 def on_run_auto_click(state):
     state.auto_status = "⏳ Hệ thống đang chạy tự động... Vui lòng đợi!"
@@ -189,7 +219,8 @@ pages = {
     "Tien_Ich_PDF": tools_layout,
     "Smart_Split": smart_split_layout,         # Trang cũ nguyên bản 100%
     "Smart_Split_Excel": smart_split_excel_layout, # 🔥 Đăng ký trang Excel mới độc lập
-    "Smart_Split_Scan": smart_split_scan_layout  # <-- Thêm dòng này vào cuối dict pages
+    "Smart_Split_Scan": smart_split_scan_layout,  # <-- Thêm dòng này vào cuối dict pages
+    "Scan_Rename_Folder": scan_rename_folder_layout
 }
 
 if __name__ == "__main__":
