@@ -4,7 +4,7 @@ menu_lov = [
     ("Tien_Ich_PDF", "Tiện Ích PDF"),
     ("Smart_Split", "Tách PDF Thông Minh"),
     ("Smart_Split_Excel", "Tách PDF theo Excel"),
-    ("Smart_Split_Scan", "Tách PDF Scan (OCR)"),  # <-- Thêm dòng này để menu xuất hiện nút bấm mới
+    #("Smart_Split_Scan", "Tách PDF Scan (OCR)"),  # <-- Thêm dòng này để menu xuất hiện nút bấm mới
     ("Scan_Rename_Folder", "Đổi tên PDF Scan (Folder)")
 ]
 
