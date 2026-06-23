@@ -123,6 +123,9 @@ def rename_scan_folder(
     print("=" * 60)
     print("SCAN RENAME FOLDER")
     print("=" * 60)
+    
+    print("TEST 1")
+    print(excel_path)
 
     # ======================================================
     # ĐỌC EXCEL
