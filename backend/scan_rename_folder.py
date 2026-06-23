@@ -20,7 +20,7 @@ def extract_gcn_exact(text, excel_gcn_list):
     text = text.upper()
 
     candidates = re.findall(
-        r'C\d{6}[- ]?[A-Z]{1,2}[- ]?\d{4,6}',
+        r'C\d{6}[- ]?[A-Z0-9]{1,2}[- ]?\d{4,6}',
         text
     )
 
@@ -50,6 +50,10 @@ def extract_gcn_exact(text, excel_gcn_list):
             candidate.upper()
         )
 
+        # =====================================
+        # MATCH CHÍNH XÁC
+        # =====================================
+
         if norm_candidate in excel_map:
 
             print(
@@ -59,6 +63,31 @@ def extract_gcn_exact(text, excel_gcn_list):
             )
 
             return excel_map[norm_candidate]
+
+        # =====================================
+        # OCR nhầm ký tự đầu tiên sau dấu -
+        # Ví dụ:
+        # C20260500097 -> C202605O0097
+        # C2026050S0350 -> C202605OS0350
+        # =====================================
+
+        if re.match(r'^C\d{6}[0-9]', norm_candidate):
+
+            fixed_candidate = (
+                norm_candidate[:7]
+                + "O"
+                + norm_candidate[8:]
+            )
+
+            if fixed_candidate in excel_map:
+
+                print(
+                    f"FIXED MATCH (0->O): "
+                    f"{candidate} -> "
+                    f"{excel_map[fixed_candidate]}"
+                )
+
+                return excel_map[fixed_candidate]
 
     return None
 
@@ -131,11 +160,35 @@ def rename_scan_folder(
     # ĐỌC EXCEL
     # ======================================================
 
+    print("TEST 2 - BEFORE READ EXCEL")
+    
+    # ======================================================
+    # ĐỢI FILE TEMP TAIPY ỔN ĐỊNH
+    # ======================================================
+
+    last_size = -1
+
+    for _ in range(10):
+
+        if not os.path.exists(excel_path):
+            time.sleep(0.5)
+            continue
+
+        current_size = os.path.getsize(excel_path)
+
+        if current_size > 0 and current_size == last_size:
+            break
+
+        last_size = current_size
+        time.sleep(0.5)
+    
     df = pd.read_excel(
         excel_path,
         header=None,
         dtype=str
     )
+    
+    print("TEST 3 - AFTER READ EXCEL")
 
     df[25] = df[25].fillna("").str.strip().str.upper()
 
